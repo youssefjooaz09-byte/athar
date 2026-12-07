@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0805" />
+    <title>أثر — ATHAR</title>
+    <meta name="description" content="أثر: لعبة استكشاف في مقبرة تحت سقارة. الضوء هو عمرك." />
+    <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js"}}</script>
+    <script type="module" src="./app.js"></script>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="game"></div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="objective" class="hud-objective"></div>
+      <div id="oil-wrap" class="hud-oil">
+        <div class="oil-label"><span id="oil-text">الزيت</span><span id="oil-pct">100%</span></div>
+        <div class="oil-bar"><i id="oil-fill"></i></div>
+      </div>
+      <div id="prompt" class="hud-prompt hidden"><b id="prompt-key">E</b><span id="prompt-text"></span></div>
+      <div id="toast" class="hud-toast hidden"></div>
+      <div id="top-buttons">
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="الصوت">♪</button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="إيقاف">II</button>
+      </div>
+    </div>
+
+    <!-- Mobile controls -->
+    <div id="touch" class="hidden">
+      <div id="stick-zone"><div id="stick"><i id="stick-knob"></i></div></div>
+      <div id="look-zone"></div>
+      <div id="touch-buttons">
+        <button id="btn-lamp" type="button">لمبة</button>
+        <button id="btn-interact" type="button">تفاعل</button>
+        <button id="btn-jump" type="button">نط</button>
+        <button id="btn-run" type="button">جري</button>
+      </div>
+    </div>
+
+    <!-- MENU -->
+    <div id="screen-menu" class="screen">
+      <div class="screen-inner">
+        <div class="brand">
+          <div class="brand-ar">أثر</div>
+          <div class="brand-en">ATHAR</div>
+        </div>
+        <p class="tagline" data-i18n="tagline"></p>
+        <div class="menu-buttons">
+          <button id="btn-start" class="primary" type="button" data-i18n="start"></button>
+          <button id="btn-continue" class="secondary hidden" type="button" data-i18n="cont"></button>
+          <button id="btn-settings" class="ghost" type="button" data-i18n="settings"></button>
+          <button id="btn-credits" class="ghost" type="button" data-i18n="credits"></button>
+        </div>
+        <p class="hint" data-i18n="menuHint"></p>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="screen-settings" class="screen hidden">
+      <div class="screen-inner panel">
+        <h2 data-i18n="settings"></h2>
+        <label class="row">
+          <span data-i18n="quality"></span>
+          <select id="set-quality">
+            <option value="high" data-i18n="qHigh"></option>
+            <option value="medium" data-i18n="qMed"></option>
+            <option value="low" data-i18n="qLow"></option>
+          </select>
+        </label>
+        <label class="row">
+          <span data-i18n="sensitivity"></span>
+          <input id="set-sens" type="range" min="0.4" max="2.5" step="0.1" value="1" />
+        </label>
+        <label class="row">
+          <span data-i18n="sound"></span>
+          <input id="set-sound" type="range" min="0" max="1" step="0.05" value="0.8" />
+        </label>
+        <label class="row">
+          <span data-i18n="lang"></span>
+          <select id="set-lang">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <button id="btn-settings-back" class="primary" type="button" data-i18n="back"></button>
+      </div>
+    </div>
+
+    <!-- CREDITS -->
+    <div id="screen-credits" class="screen hidden">
+      <div class="screen-inner panel">
+        <h2 data-i18n="credits"></h2>
+        <p data-i18n="creditsBody"></p>
+        <button id="btn-credits-back" class="primary" type="button" data-i18n="back"></button>
+      </div>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="screen-pause" class="screen hidden">
+      <div class="screen-inner panel">
+        <h2 data-i18n="paused"></h2>
+        <button id="btn-resume" class="primary" type="button" data-i18n="resume"></button>
+        <button id="btn-restart" class="secondary" type="button" data-i18n="restart"></button>
+        <button id="btn-pause-settings" class="ghost" type="button" data-i18n="settings"></button>
+        <button id="btn-quit" class="ghost" type="button" data-i18n="menu"></button>
+      </div>
+    </div>
+
+    <!-- WIN -->
+    <div id="screen-win" class="screen hidden">
+      <div class="screen-inner panel">
+        <h2 data-i18n="winTitle"></h2>
+        <p class="win-line"><span data-i18n="time"></span>: <b id="win-time">--</b></p>
+        <p class="win-line"><span data-i18n="oilLeft"></span>: <b id="win-oil">--</b></p>
+        <button id="btn-again" class="primary" type="button" data-i18n="again"></button>
+        <button id="btn-win-menu" class="ghost" type="button" data-i18n="menu"></button>
+      </div>
+    </div>
+
+    <div id="loading" class="screen">
+      <div class="screen-inner">
+        <div class="brand small"><div class="brand-ar">أثر</div></div>
+        <p class="hint" id="loading-text">…</p>
+      </div>
+    </div>
+
+  </body>
+</html>
